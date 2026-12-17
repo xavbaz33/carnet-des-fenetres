@@ -16,7 +16,7 @@ export const EDITEUR = {
   siret: '[SIRET / RCS]',
   adresse: '[adresse du siège de Pyramis]',
   telephone: '[téléphone de Pyramis]',
-  emailContact: '[adresse e-mail de contact]',
+  emailContact: 'contact@lecarnetdesfenetres.fr',
   // La loi (LCEN) impose le nom d'une personne physique : à compléter.
   directeurPublication: '[directeur de la publication]',
   hebergeur: 'Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis (netlify.com)',
