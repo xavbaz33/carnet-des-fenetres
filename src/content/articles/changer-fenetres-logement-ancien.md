@@ -4,7 +4,7 @@ description: "Rénover ou remplacer, bois ou alu, démarches, budget, délais : 
 theme: patrimoine
 ordre: 1
 date: 2027-01-05
-brouillon: true
+brouillon: false
 reponse: "Commencez par vérifier si les fenêtres peuvent être restaurées. Si elles doivent être remplacées, choisissez du bois sur mesure, déposez une déclaration préalable en mairie et comptez trois à cinq mois entre le premier rendez-vous et la pose."
 photoVoulue: "façade en pierre blonde du centre de Bordeaux, fenêtres à petits bois et balcons en fer forgé"
 ---

@@ -4,7 +4,7 @@ description: "Une menuiserie neuve n'est pas un objet industriel parfait. Ce que
 theme: chantier
 ordre: 4
 date: 2027-01-19
-brouillon: true
+brouillon: false
 reponse: "Une menuiserie se juge à distance normale, en lumière naturelle. Les variations de teinte du bois et un léger réglage après la première saison sont normaux. Une rayure visible à distance, une fuite d'air ou d'eau, une mauvaise teinte sont de vrais défauts, à noter à la réception."
 photoVoulue: "détail d'une fenêtre bois peinte, crémone en laiton, lumière naturelle"
 ---

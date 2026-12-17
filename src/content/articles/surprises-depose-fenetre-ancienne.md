@@ -4,7 +4,7 @@ description: "Appui pourri, maçonnerie fragile, baie hors d'équerre : ce que c
 theme: chantier
 ordre: 3
 date: 2027-01-12
-brouillon: true
+brouillon: false
 reponse: "Les plus fréquentes : un appui pourri, une baie hors d'équerre, une maçonnerie fragile ou des traces d'humidité. Ce ne sont pas des défauts de la fenêtre neuve. Un bon artisan vous prévient, vous montre le problème et chiffre la reprise avant d'agir."
 photoVoulue: "dépose d'une fenêtre ancienne dans une façade en pierre blonde"
 ---

@@ -4,7 +4,7 @@ description: "Le procès-verbal de réception marque la fin du chantier et le po
 theme: chantier
 ordre: 5
 date: 2027-01-26
-brouillon: true
+brouillon: false
 reponse: "C'est la visite de fin de chantier, avec l'entreprise, qui se conclut par un procès-verbal signé, avec ou sans réserves. Elle fait démarrer vos garanties : un an pour le parfait achèvement, deux ans pour le bon fonctionnement, dix ans pour la décennale."
 photoVoulue: "intérieur bordelais lumineux avec fenêtres bois neuves, parquet ancien"
 ---

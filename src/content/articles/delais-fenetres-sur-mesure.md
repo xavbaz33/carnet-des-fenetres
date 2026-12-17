@@ -4,7 +4,7 @@ description: "Huit à douze semaines de fabrication, parfois deux mois de démar
 theme: chantier
 ordre: 2
 date: 2027-01-05
-brouillon: true
+brouillon: false
 reponse: "Comptez trois à cinq mois au total, dont huit à douze semaines de fabrication. Ajoutez un à deux mois si une déclaration préalable ou un avis de l'Architecte des Bâtiments de France est nécessaire."
 photoVoulue: "atelier de menuiserie, fenêtre bois en cours de fabrication"
 ---
