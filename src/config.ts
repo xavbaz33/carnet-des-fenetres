@@ -17,7 +17,7 @@ export const EDITEUR = {
   telephone: '05 56 56 97 97',
   emailContact: '[adresse e-mail de contact]',
   directeurPublication: 'Xavier Bazin',
-  hebergeur: '[hébergeur, adresse]',
+  hebergeur: 'Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis (netlify.com)',
 };
 
 // Version du texte de consentement : à incrémenter à chaque modification du texte.

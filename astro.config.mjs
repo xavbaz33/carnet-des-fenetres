@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Domaine visé, achat à confirmer
+// Domaine acheté chez OVH le 17/12/2026
 export default defineConfig({
   site: 'https://lecarnetdesfenetres.fr',
   integrations: [sitemap()],
