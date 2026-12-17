@@ -9,14 +9,16 @@ export const SITE = {
 
 // Éditeur du site (mentions légales). À VALIDER : forme juridique, capital, SIRET, adresse.
 export const EDITEUR = {
-  raisonSociale: 'La Fenêtre Bordelaise',
+  // Éditeur : Pyramis (décision de Xavier, 17/12/2026). Champs entre crochets à compléter.
+  raisonSociale: 'Pyramis',
   formeJuridique: '[forme juridique]',
   capital: '[capital]',
-  siret: '[SIRET]',
-  adresse: '[adresse du siège], Bordeaux',
-  telephone: '05 56 56 97 97',
+  siret: '[SIRET / RCS]',
+  adresse: '[adresse du siège de Pyramis]',
+  telephone: '[téléphone de Pyramis]',
   emailContact: '[adresse e-mail de contact]',
-  directeurPublication: 'Xavier Bazin',
+  // La loi (LCEN) impose le nom d'une personne physique : à compléter.
+  directeurPublication: '[directeur de la publication]',
   hebergeur: 'Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis (netlify.com)',
 };
 
