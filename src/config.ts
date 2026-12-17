@@ -23,7 +23,7 @@ export const EDITEUR = {
 };
 
 // Version du texte de consentement : à incrémenter à chaque modification du texte.
-export const CONSENT_VERSION = '2027-01-v1';
+export const CONSENT_VERSION = '2026-12-v2';
 
 // Professionnels destinataires des demandes, par code postal.
 // Une demande n'est jamais transmise à plus d'un professionnel.

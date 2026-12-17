@@ -78,7 +78,7 @@ img { max-width: 100%; height: auto; display: block; }
 .btn-ghost:hover { background: var(--accent-clair); }
 
 /* Article */
-.article { padding: 2.5rem 0 3rem; }
+.article { padding-top: 2.5rem; padding-bottom: 3rem; }
 .article .meta { color: var(--gris); font-size: .9rem; margin-bottom: 2rem; }
 .article table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: .95rem; background: var(--papier); }
 .article th, .article td { border: 1px solid var(--trait); padding: .55rem .7rem; text-align: left; vertical-align: top; }
@@ -90,7 +90,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* Formulaire */
 .form-etape { background: var(--papier); border: 1px solid var(--trait); border-radius: 0; padding: 1.5rem; margin-bottom: 1.25rem; }
-.form-etape legend { font-family: "Libre Baskerville", Georgia, serif; font-weight: 700; font-size: 1.1rem; padding: 0 .3rem; }
+.form-etape legend { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 1.45rem; padding: 0 .3rem; }
 fieldset { border: 0; margin: 0; padding: 0; }
 label { display: block; font-weight: 600; margin: .9rem 0 .3rem; }
 input[type=text], input[type=email], input[type=tel], select, textarea {
