@@ -1,0 +1,272 @@
+---
+import Base from '../layouts/Base.astro';
+import { PARTENAIRES, PRIX, CONSENT_VERSION, SITE } from '../config';
+const donnees = { partenaires: PARTENAIRES.map(({ id, raisonSociale, ville, codesPostaux }) => ({ id, raisonSociale, ville, codesPostaux })), prix: PRIX, site: SITE.name };
+---
+<Base title="Estimer mon projet" description="6 questions pour obtenir une fourchette de budget, un délai réaliste et le contact d'un menuisier spécialiste du bâti ancien.">
+  <section class="wrap article">
+    <div class="prose">
+      <h1>Combien va coûter votre projet ?</h1>
+      <p>Deux minutes pour obtenir une fourchette de budget et un délai réaliste. Ensuite, si vous le souhaitez, un menuisier de votre secteur vous rappelle pour affiner.</p>
+      <ul class="reassurance">
+        <li>Gratuit et sans engagement</li>
+        <li>Un seul menuisier, nommé avant tout envoi</li>
+        <li>Vos coordonnées ne sont jamais revendues</li>
+      </ul>
+
+      <form name="projet" method="POST" action="/merci" data-netlify="true" netlify-honeypot="adresse-web" id="form-projet">
+        <input type="hidden" name="form-name" value="projet" />
+        <p class="cache"><label>Ne pas remplir <input name="adresse-web" /></label></p>
+        <input type="hidden" name="pro_designe" id="pro_designe" />
+        <input type="hidden" name="texte_consentement_affiche" id="texte_consentement_affiche" />
+        <input type="hidden" name="version_consentement" value={CONSENT_VERSION} />
+        <input type="hidden" name="horodatage_navigateur" id="horodatage" />
+        <input type="hidden" name="estimation" id="estimation_champ" />
+        <input type="hidden" name="score" id="score_champ" />
+        <input type="hidden" name="subject" id="sujet" value={`${SITE.name} : nouvelle demande`} />
+
+        <div class="progression" aria-hidden="true"><div id="barre"></div></div>
+        <p class="petit" id="etape-texte"></p>
+        <fieldset class="form-etape">
+          <legend>Que voulez-vous changer ?</legend>
+          <p class="petit">Indiquez le nombre de chaque élément à remplacer.</p>
+          <div class="quantites">
+            {Object.entries(PRIX).map(([cle, p]) => (
+              <label>{p.label} <input type="number" min="0" max="50" value="0" name={`qte_${cle}`} data-prix={cle} /></label>
+            ))}
+          </div>
+          <label for="materiau">Matériau souhaité</label>
+          <select name="materiau" id="materiau">
+            <option>Bois</option>
+            <option>Aluminium</option>
+            <option>PVC</option>
+            <option>Je ne sais pas encore</option>
+          </select>
+          <div class="etape-nav">
+            <button type="button" class="btn btn-ghost precedent">Retour</button>
+            <button type="button" class="btn suivant">Continuer</button>
+          </div>
+        </fieldset>
+        <fieldset class="form-etape">
+          <legend>Votre logement</legend>
+          <label for="type_logement">Type de logement</label>
+          <select name="type_logement" id="type_logement" required>
+            <option value="">Choisir…</option>
+            <option>Échoppe ou maison de ville</option>
+            <option>Appartement dans un immeuble ancien</option>
+            <option>Maison de maître, hôtel particulier</option>
+            <option>Maison récente (après 1950)</option>
+            <option>Autre</option>
+          </select>
+          <label>Le logement est-il en secteur protégé (secteur sauvegardé, abords de monument historique) ?</label>
+          <div class="choix">
+            <label><input type="radio" name="secteur_protege" value="oui" /> Oui</label>
+            <label><input type="radio" name="secteur_protege" value="non" /> Non</label>
+            <label><input type="radio" name="secteur_protege" value="ne sait pas" checked /> Je ne sais pas</label>
+          </div>
+          <label>Vous êtes</label>
+          <div class="choix">
+            <label><input type="radio" name="statut" value="proprietaire" checked /> Propriétaire</label>
+            <label><input type="radio" name="statut" value="futur proprietaire" /> En cours d'achat</label>
+            <label><input type="radio" name="statut" value="locataire" /> Locataire</label>
+            <label><input type="radio" name="statut" value="syndic" /> Syndic, copropriété</label>
+          </div>
+          <div class="etape-nav">
+            <button type="button" class="btn btn-ghost precedent">Retour</button>
+            <button type="button" class="btn suivant">Continuer</button>
+          </div>
+        </fieldset>
+        <fieldset class="form-etape">
+          <legend>Pour quand ?</legend>
+          <div class="choix">
+            <label><input type="radio" name="echeance" value="moins de 3 mois" /> Moins de 3 mois</label>
+            <label><input type="radio" name="echeance" value="3 à 6 mois" /> 3 à 6 mois</label>
+            <label><input type="radio" name="echeance" value="plus de 6 mois" /> Plus de 6 mois</label>
+            <label><input type="radio" name="echeance" value="je me renseigne" checked /> Je me renseigne</label>
+          </div>
+          <p class="info" id="delai-info">En menuiserie sur mesure, comptez en général 8 à 12 semaines entre la commande et la pose, et 1 à 2 mois de plus si une déclaration préalable ou un avis des Architectes des Bâtiments de France est nécessaire.</p>
+          <div class="etape-nav">
+            <button type="button" class="btn btn-ghost precedent">Retour</button>
+            <button type="button" class="btn suivant">Continuer</button>
+          </div>
+        </fieldset>
+        <fieldset class="form-etape">
+          <legend>Votre estimation</legend>
+          <div class="estimation" id="estimation">Indiquez au moins un élément à l'étape 2 pour voir une fourchette.</div>
+          <label>Cette fourchette correspond-elle à votre budget ?</label>
+          <div class="choix">
+            <label><input type="radio" name="budget_ok" value="oui" /> Oui</label>
+            <label><input type="radio" name="budget_ok" value="un peu juste" /> Un peu juste</label>
+            <label><input type="radio" name="budget_ok" value="non" /> Non, c'est trop</label>
+          </div>
+          <p class="petit">Fourchettes indicatives, pose comprise, pour du bois sur mesure en rénovation. Seul un métré sur place permet un devis.</p>
+          <div class="etape-nav">
+            <button type="button" class="btn btn-ghost precedent">Retour</button>
+            <button type="button" class="btn suivant">Continuer</button>
+          </div>
+        </fieldset>
+        <fieldset class="form-etape">
+          <legend>Où se situe le logement ?</legend>
+          <label for="code_postal">Code postal</label>
+          <input type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" name="code_postal" id="code_postal" required />
+          <p class="info cache" id="zone-ok"></p>
+          <p class="info cache" id="zone-ko">Nous n'avons pas encore de menuisier partenaire dans votre secteur. Vous pouvez recevoir nos guides par e-mail ; nous ne transmettrons votre demande à personne.</p>
+          <div class="etape-nav">
+            <button type="button" class="btn btn-ghost precedent">Retour</button>
+            <button type="button" class="btn suivant">Continuer</button>
+          </div>
+        </fieldset>
+        <fieldset class="form-etape">
+          <legend>Recevoir un avis de professionnel</legend>
+          <label for="nom">Nom</label>
+          <input type="text" name="nom" id="nom" required autocomplete="name" />
+          <label for="email">E-mail</label>
+          <input type="email" name="email" id="email" required autocomplete="email" />
+          <div id="bloc-tel">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" name="telephone" id="telephone" autocomplete="tel" />
+          </div>
+          <label for="message">Précisions (facultatif)</label>
+          <textarea name="message" id="message" rows="3"></textarea>
+
+          <label class="consent cache" id="bloc-transmission">
+            <input type="checkbox" name="consentement_transmission" value="oui" id="consentement_transmission" />
+            <span id="texte-transmission"></span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consentement_guides" value="oui" id="consentement_guides" />
+            <span>(Facultatif) Je souhaite recevoir les guides pratiques de {SITE.name} par e-mail, au plus un par mois. Je peux me désinscrire à tout moment.</span>
+          </label>
+          <p class="petit">Vos données ne sont jamais vendues ni transmises à plusieurs entreprises. Détails dans notre <a href="/confidentialite">politique de confidentialité</a>.</p>
+          <div class="etape-nav"><button type="button" class="btn btn-ghost precedent">Retour</button><button class="btn" type="submit" id="envoyer">Être rappelé gratuitement</button></div>
+          <p class="petit" id="erreur" role="alert"></p>
+        </fieldset>
+      </form>
+    </div>
+  </section>
+
+  <script type="application/json" id="donnees" set:html={JSON.stringify(donnees)} />
+  <script>
+    const d = JSON.parse(document.getElementById('donnees')!.textContent!);
+    const form = document.getElementById('form-projet') as HTMLFormElement;
+    const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const euros = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' €';
+    let partenaire: any = null;
+
+    function estimation() {
+      let min = 0, max = 0, nb = 0;
+      form.querySelectorAll<HTMLInputElement>('input[data-prix]').forEach((i) => {
+        const q = Math.max(0, parseInt(i.value || '0', 10));
+        const p = d.prix[i.dataset.prix!];
+        min += q * p.min; max += q * p.max; nb += q;
+      });
+      const zone = $('estimation');
+      if (nb === 0) { zone.textContent = "Indiquez au moins un élément à l'étape 2 pour voir une fourchette."; $('estimation_champ').value = ''; return nb; }
+      // Arrondi à la centaine
+      const r = (n: number) => Math.round(n / 100) * 100;
+      zone.innerHTML = `Fourchette indicative : <strong>${euros(r(min))} à ${euros(r(max))}</strong> TTC posé.`;
+      $('estimation_champ').value = `${r(min)}-${r(max)}`;
+      return nb;
+    }
+
+    function texteConsentement(p: any) {
+      return `J'accepte que ma demande et mes coordonnées soient transmises à ${p.raisonSociale} (${p.ville}), entreprise de menuiserie, pour qu'il me recontacte par téléphone ou par e-mail au sujet de ce projet uniquement, sous 5 jours ouvrés. Mon accord vaut pour ce seul professionnel. Je peux le retirer à tout moment en écrivant à l'adresse indiquée dans la politique de confidentialité.`;
+    }
+
+    function zone() {
+      const cp = $('code_postal').value.trim();
+      partenaire = /^\d{5}$/.test(cp) ? d.partenaires.find((p: any) => p.codesPostaux.includes(cp)) || null : null;
+      const ok = $('zone-ok'), ko = $('zone-ko'), bloc = $('bloc-transmission'), tel = $('bloc-tel');
+      if (!/^\d{5}$/.test(cp)) { ok.classList.add('cache'); ko.classList.add('cache'); bloc.classList.add('cache'); tel.classList.remove('cache'); return; }
+      if (partenaire) {
+        ok.textContent = `Bonne nouvelle : ${partenaire.raisonSociale} (${partenaire.ville}) intervient dans votre secteur. Si vous l'acceptez à l'étape suivante, c'est lui, et lui seul, qui recevra votre demande.`;
+        ok.classList.remove('cache'); ko.classList.add('cache');
+        $('texte-transmission').textContent = texteConsentement(partenaire);
+        bloc.classList.remove('cache'); tel.classList.remove('cache');
+      } else {
+        ok.classList.add('cache'); ko.classList.remove('cache');
+        bloc.classList.add('cache'); tel.classList.add('cache');
+        $('consentement_transmission').checked = false; $('telephone').value = '';
+      }
+    }
+
+    function score() {
+      const v = (n: string) => (form.querySelector(`input[name=${n}]:checked`) as HTMLInputElement | null)?.value;
+      const nb = estimation();
+      const portes = parseInt((form.querySelector('input[data-prix=porte-entree]') as HTMLInputElement).value || '0', 10);
+      const chaud = ['moins de 3 mois', '3 à 6 mois'].includes(v('echeance') || '')
+        && v('budget_ok') === 'oui'
+        && v('statut') !== 'locataire'
+        && (nb >= 3 || portes > 0);
+      return chaud ? 'chaud' : 'froid';
+    }
+
+    form.addEventListener('input', () => { estimation(); zone(); });
+
+    // Questionnaire pas à pas
+    const etapes = Array.from(form.querySelectorAll<HTMLFieldSetElement>('fieldset.form-etape'));
+    let courante = 0;
+    function afficher(i: number) {
+      courante = Math.max(0, Math.min(etapes.length - 1, i));
+      etapes.forEach((f, k) => f.classList.toggle('cache', k !== courante));
+      $('etape-texte').textContent = `Étape ${courante + 1} sur ${etapes.length}`;
+      (document.getElementById('barre') as HTMLElement).style.width = `${((courante + 1) / etapes.length) * 100}%`;
+      etapes[courante].querySelectorAll<HTMLElement>('.precedent').forEach((b) => (b.style.visibility = courante === 0 ? 'hidden' : 'visible'));
+    }
+    function valide(f: HTMLFieldSetElement) {
+      if (f.contains($('estimation')) || f.querySelector('input[data-prix]')) {
+        if (f.querySelector('input[data-prix]') && estimation() === 0) { alerteEtape(f, 'Indiquez au moins un élément à changer.'); return false; }
+      }
+      for (const el of Array.from(f.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select, textarea'))) {
+        if (!el.checkValidity()) { el.reportValidity(); return false; }
+      }
+      return true;
+    }
+    function alerteEtape(f: HTMLFieldSetElement, msg: string) {
+      let p = f.querySelector<HTMLElement>('.alerte-etape');
+      if (!p) { p = document.createElement('p'); p.className = 'petit alerte-etape'; p.setAttribute('role', 'alert'); f.querySelector('.etape-nav')!.before(p); }
+      p.textContent = msg;
+    }
+    form.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.classList.contains('suivant')) { if (valide(etapes[courante])) { afficher(courante + 1); scrollTo({ top: form.offsetTop - 20 }); } }
+      if (t.classList.contains('precedent')) afficher(courante - 1);
+    });
+    // Préremplissage depuis un lien : /projet#fenetre-2v, #porte-entree, #volets…
+    const pre = location.hash.slice(1);
+    const champPre = form.querySelector<HTMLInputElement>(`input[data-prix="${pre}"]`);
+    if (champPre) champPre.value = '1';
+    estimation();
+    afficher(0);
+
+    form.addEventListener('submit', (e) => {
+      const erreur = $('erreur');
+      erreur.textContent = '';
+      const transmission = partenaire && $('consentement_transmission').checked;
+      const guides = $('consentement_guides').checked;
+      if (!transmission && !guides) {
+        e.preventDefault();
+        erreur.textContent = partenaire
+          ? "Cochez au moins une case : la transmission au menuisier désigné, ou l'envoi des guides."
+          : "Cochez la case d'envoi des guides : sans partenaire dans votre secteur, c'est le seul envoi possible.";
+        return;
+      }
+      if (transmission && !$('telephone').value.trim()) {
+        e.preventDefault();
+        erreur.textContent = 'Indiquez un numéro de téléphone pour que le menuisier puisse vous rappeler.';
+        return;
+      }
+      $('pro_designe').value = transmission ? `${partenaire.id} | ${partenaire.raisonSociale} | ${partenaire.ville}` : 'aucun';
+      $('texte_consentement_affiche').value = transmission ? texteConsentement(partenaire) : '';
+      $('horodatage').value = new Date().toISOString();
+      $('score_champ').value = score();
+      $('sujet').value = transmission
+        ? `[${partenaire.raisonSociale}] Demande ${$('score_champ').value} - ${$('code_postal').value} - à traiter par ${partenaire.raisonSociale} uniquement`
+        : `[Guides seulement] Inscription - ${$('code_postal').value} - aucune transmission`;
+      if (import.meta.env.PUBLIC_APERCU === '1') {
+        e.preventDefault();
+        erreur.textContent = `Aperçu : rien n'est envoyé. En production, la demande partirait vers ${$('pro_designe').value} (lead ${$('score_champ').value}).`;
+      }
+    });
+  </script>
+</Base>

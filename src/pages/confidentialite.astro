@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, EDITEUR } from '../config';
+---
+<Base title="Politique de confidentialité">
+  <section class="wrap article"><div class="prose">
+    <h1>Politique de confidentialité</h1>
+    <p><em>Version à faire valider par un juriste avant mise en ligne.</em></p>
+    <h2>Responsable du traitement</h2>
+    <p>{EDITEUR.raisonSociale}, {EDITEUR.adresse}. Contact pour toute question ou demande : {EDITEUR.emailContact}.</p>
+    <h2>Données collectées et finalités</h2>
+    <ul>
+      <li><strong>Questionnaire projet</strong> : description du logement et du projet, code postal, nom, e-mail, téléphone. Finalités : vous donner une estimation et, uniquement si vous cochez la case prévue, transmettre votre demande au menuisier nommé pour qu'il vous recontacte au sujet de ce projet.</li>
+      <li><strong>Guides par e-mail</strong> : e-mail et nom, uniquement si vous cochez la case prévue.</li>
+    </ul>
+    <h2>Base légale</h2>
+    <p>Votre consentement, recueilli par une case non cochée par défaut. Nous conservons la preuve de ce consentement (date, heure, texte affiché, professionnel désigné) pendant 3 ans.</p>
+    <h2>Destinataires</h2>
+    <p>Votre demande n'est transmise qu'à un seul professionnel, nommé avant l'envoi : soit {EDITEUR.raisonSociale}, soit une agence DL Menuiserie, selon votre secteur (<a href="/partenaires">liste à jour</a>). Vos données ne sont jamais vendues à des tiers ni transmises à plusieurs entreprises. Le professionnel destinataire vous rappelle son identité et vos droits lors du premier contact.</p>
+    <h2>Durées de conservation</h2>
+    <ul>
+      <li>Demande sans suite : 3 ans à compter du dernier contact.</li>
+      <li>Preuve du consentement : 3 ans.</li>
+      <li>Guides par e-mail : jusqu'à votre désinscription.</li>
+    </ul>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez à tout moment retirer votre consentement, y compris oralement lors d'un appel, et exercer vos droits d'accès, de rectification, d'effacement, d'opposition et de limitation en écrivant à {EDITEUR.emailContact}. Vous pouvez aussi demander la preuve de votre consentement. En cas de difficulté, vous pouvez saisir la CNIL (cnil.fr).</p>
+    <h2>Cookies</h2>
+    <p>{SITE.name} n'utilise aucun cookie publicitaire. Une mesure d'audience sans cookie pourra être utilisée.</p>
+  </div></section>
+</Base>

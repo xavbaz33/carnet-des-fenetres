@@ -1,0 +1,14 @@
+---
+import Visuel from './Visuel.astro';
+import { THEMES } from '../lib';
+const { article } = Astro.props;
+const d = article.data;
+---
+<article class="carte-article">
+  <a href={`/articles/${article.id}`}>
+    <Visuel image={d.image} alt={d.imageAlt} voulue={d.photoVoulue} />
+    <span class="tag">{THEMES[d.theme]}</span>
+    <h3>{d.title}</h3>
+    <p>{d.description}</p>
+  </a>
+</article>

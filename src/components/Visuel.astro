@@ -1,0 +1,10 @@
+---
+interface Props { image?: string; alt?: string; credit?: string; voulue?: string; }
+const { image, alt = '', credit, voulue } = Astro.props;
+---
+<figure style="margin:0">
+  <div class="visuel">
+    {image ? <img src={image} alt={alt} loading="lazy" /> : <span class="attente">Photo à venir{voulue ? ` : ${voulue}` : ''}</span>}
+  </div>
+  {image && credit && <figcaption class="credit">{credit}</figcaption>}
+</figure>

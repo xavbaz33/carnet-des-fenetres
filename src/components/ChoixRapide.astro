@@ -1,0 +1,18 @@
+---
+interface Props { titre?: string; texte?: string; sombre?: boolean; }
+const { titre = 'Combien coûterait votre projet ?', texte = 'Estimation gratuite en 2 minutes. Choisissez pour commencer :', sombre = false } = Astro.props;
+const choix = [
+  { ancre: 'fenetre-2v', label: 'Des fenêtres' },
+  { ancre: 'porte-fenetre', label: 'Des portes-fenêtres' },
+  { ancre: 'porte-entree', label: "Une porte d'entrée" },
+  { ancre: 'volets', label: 'Des volets' },
+];
+---
+<aside class:list={['choix-rapide', { sombre }]}>
+  <h2>{titre}</h2>
+  <p>{texte}</p>
+  <div class="choix-rapide-boutons">
+    {choix.map((c) => <a class="btn" href={`/projet#${c.ancre}`}>{c.label}</a>)}
+  </div>
+  <p class="petit">Gratuit, sans engagement. Vos coordonnées ne sont jamais revendues.</p>
+</aside>

@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import EncartProjet from '../../components/EncartProjet.astro';
+import Visuel from '../../components/Visuel.astro';
+import ChoixRapide from '../../components/ChoixRapide.astro';
+import { render } from 'astro:content';
+import { articlesPublies, THEMES } from '../../lib';
+
+export async function getStaticPaths() {
+  const articles = await articlesPublies();
+  return articles.map((a) => ({ params: { slug: a.id }, props: { article: a } }));
+}
+const { article } = Astro.props;
+const { Content } = await render(article);
+const date = article.data.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={article.data.title} description={article.data.description}>
+  <article class="wrap article">
+    <div class="prose">
+      <span class="tag">{THEMES[article.data.theme]}</span>
+      <h1>{article.data.title}</h1>
+      <div class="meta">Mis à jour le {date} · La rédaction, avec des artisans menuisiers de Gironde{article.data.brouillon && ' · BROUILLON, non publié'}</div>
+    </div>
+    <div style="max-width:56rem;margin-bottom:2rem"><Visuel image={article.data.image} alt={article.data.imageAlt} credit={article.data.credit} voulue={article.data.photoVoulue} /></div>
+    <div class="prose">
+      {article.data.reponse && <aside class="reponse"><span class="tag">La réponse courte</span><p>{article.data.reponse}</p><p class="petit"><a href="/projet">Estimer le budget de mon projet en 2 minutes</a></p></aside>}
+      <Content />
+      <EncartProjet />
+    </div>
+  </article>
+</Base>

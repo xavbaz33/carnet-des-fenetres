@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config';
+interface Props { title?: string; description?: string; }
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} : ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet" />
+  <slot name="head" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/">{SITE.name}</a>
+      <div class="baseline">Fenêtres, portes et volets : les réponses claires avant de vous lancer</div>
+      <nav class="nav" aria-label="Rubriques">
+        <a href="/articles#patrimoine">Patrimoine</a>
+        <a href="/articles#bordeaux">Bordeaux</a>
+        <a href="/articles#demarches">Démarches</a>
+        <a href="/articles#chantier">Chantier & délais</a>
+        <a class="nav-cta" href="/projet">Estimer mon projet</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>{SITE.name}, magazine consacré aux fenêtres, portes et volets, édité par une entreprise de menuiserie girondine (<a href="/mentions-legales">voir les mentions légales</a>).</div>
+      <div>
+        <a href="/mentions-legales">Mentions légales</a> ·
+        <a href="/confidentialite">Confidentialité</a> ·
+        <a href="/partenaires">Menuisiers partenaires</a>
+      </div>
+    </div>
+  </footer>
+  {!Astro.url.pathname.startsWith('/projet') && (
+    <div class="cta-collant"><a class="btn" href="/projet">Estimer mon projet, 2 min</a></div>
+  )}
+</body>
+</html>

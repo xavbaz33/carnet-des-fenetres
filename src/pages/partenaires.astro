@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { PARTENAIRES } from '../config';
+---
+<Base title="Menuisiers partenaires" description="Liste à jour des menuisiers susceptibles de recevoir une demande, selon le secteur.">
+  <section class="wrap article"><div class="prose">
+    <h1>Menuisiers partenaires</h1>
+    <p>Lorsque vous l'acceptez, votre demande est transmise à <strong>un seul</strong> menuisier, choisi selon le code postal du logement et nommé avant l'envoi. Voici la liste à jour des professionnels concernés.</p>
+    <table>
+      <thead><tr><th>Professionnel</th><th>Secteur (codes postaux)</th></tr></thead>
+      <tbody>
+        {PARTENAIRES.map((p) => (
+          <tr><td>{p.raisonSociale}<br /><a href={p.politiqueConfidentialite}>Politique de confidentialité</a></td><td>{p.codesPostaux.join(', ')}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="petit">Liste mise à jour à chaque arrivée ou départ d'un partenaire.</p>
+  </div></section>
+</Base>

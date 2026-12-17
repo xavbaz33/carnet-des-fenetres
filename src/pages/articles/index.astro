@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import CarteArticle from '../../components/CarteArticle.astro';
+import { articlesPublies } from '../../lib';
+const articles = await articlesPublies();
+---
+<Base title="Tous les articles" description="Tous nos articles sur les fenêtres, portes et volets de l'habitat ancien.">
+  <section class="wrap article">
+    <h1 id="titre">Tous les articles</h1>
+    <div class="grille" id="liste">
+      {articles.map((a) => <div data-theme={a.data.theme}><CarteArticle article={a} /></div>)}
+    </div>
+  </section>
+  <script>
+    import { THEMES } from '../../themes';
+    function filtrer() {
+      const theme = location.hash.slice(1);
+      document.querySelectorAll<HTMLElement>('#liste > div').forEach((el) => { el.style.display = !theme || el.dataset.theme === theme ? '' : 'none'; });
+      document.getElementById('titre')!.textContent = THEMES[theme] || 'Tous les articles';
+    }
+    filtrer();
+    addEventListener('hashchange', filtrer);
+  </script>
+</Base>

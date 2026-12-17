@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, EDITEUR } from '../config';
+---
+<Base title="Mentions légales">
+  <section class="wrap article"><div class="prose">
+    <h1>Mentions légales</h1>
+    <h2>Éditeur</h2>
+    <p>{SITE.name} est édité par {EDITEUR.raisonSociale}, {EDITEUR.formeJuridique} au capital de {EDITEUR.capital}, SIRET {EDITEUR.siret}, dont le siège est situé {EDITEUR.adresse}. Téléphone : {EDITEUR.telephone}. Contact : {EDITEUR.emailContact}.</p>
+    <p>Directeur de la publication : {EDITEUR.directeurPublication}.</p>
+    <h2>Liens avec les professionnels cités</h2>
+    <p>L'éditeur est une entreprise de menuiserie. Les demandes transmises via le site peuvent être adressées à l'éditeur lui-même ou à une entreprise liée (DL Menuiserie), selon le secteur, comme indiqué sur la page <a href="/partenaires">Menuisiers partenaires</a> et avant tout envoi.</p>
+    <h2>Hébergement</h2>
+    <p>{EDITEUR.hebergeur}</p>
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes du site sont la propriété de l'éditeur. Les photographies sont la propriété de leurs auteurs, cités sous chaque image lorsque la licence l'exige.</p>
+  </div></section>
+</Base>

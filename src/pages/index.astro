@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Visuel from '../components/Visuel.astro';
+import CarteArticle from '../components/CarteArticle.astro';
+import ChoixRapide from '../components/ChoixRapide.astro';
+import { articlesPublies, THEMES } from '../lib';
+const articles = await articlesPublies();
+const [une, ...reste] = articles;
+const parTheme = (t: string) => reste.filter((a) => a.data.theme === t);
+---
+<Base>
+  <div class="wrap">
+    {une && (
+      <section class="une">
+        <a href={`/articles/${une.id}`}><Visuel image={une.data.image} alt={une.data.imageAlt} voulue={une.data.photoVoulue} credit={une.data.credit} /></a>
+        <div>
+          <span class="tag">À la une · {THEMES[une.data.theme]}</span>
+          <h1><a href={`/articles/${une.id}`}>{une.data.title}</a></h1>
+          <p>{une.data.description}</p>
+          <a class="btn" href={`/articles/${une.id}`}>Lire l'article</a>
+        </div>
+      </section>
+    )}
+
+    <ChoixRapide sombre />
+
+    {Object.keys(THEMES).map((t) => parTheme(t).length > 0 && (
+      <section>
+        <h2 class="rubrique-titre">{THEMES[t]}</h2>
+        <div class="grille">
+          {parTheme(t).slice(0, 3).map((a) => <CarteArticle article={a} />)}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="bandeau-projet">
+    <h2>Un projet de fenêtres, de porte ou de volets ?</h2>
+    <p>Six questions pour obtenir une fourchette de budget, un délai réaliste et, si vous le souhaitez, l'avis d'un menuisier de votre secteur.</p>
+    <a class="btn" href="/projet">Estimer mon projet</a>
+  </section>
+</Base>
